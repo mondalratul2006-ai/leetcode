@@ -1,0 +1,34 @@
+
+class Solution {
+    public int maxVowels(String s, int k) {
+        int count = 0;
+        int maxVowels = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            // Add the current character if it is a vowel
+            char c = s.charAt(i);
+
+            if (c == 'a' || c == 'e' || c == 'i' ||
+                c == 'o' || c == 'u') {
+                count++;
+            }
+
+            // Remove the character outside the window
+            if (i >= k) {
+                char old = s.charAt(i - k);
+
+                if (old == 'a' || old == 'e' || old == 'i' ||
+                    old == 'o' || old == 'u') {
+                    count--;
+                }
+            }
+
+            // Update maximum after the window reaches size k
+            if (i >= k - 1) {
+                maxVowels = Math.max(maxVowels, count);
+            }
+        }
+
+        return maxVowels;
+    }
+}
