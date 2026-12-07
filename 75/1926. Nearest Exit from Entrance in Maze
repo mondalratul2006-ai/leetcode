@@ -1,0 +1,51 @@
+
+import java.util.Queue;
+import java.util.LinkedList;
+
+class Solution {
+    public int nearestExit(char[][] maze, int[] entrance) {
+        int rows = maze.length;
+        int cols = maze[0].length;
+
+        Queue<int[]> q = new LinkedList<>();
+        q.offer(new int[]{entrance[0], entrance[1], 0});
+
+        boolean[][] visited = new boolean[rows][cols];
+        visited[entrance[0]][entrance[1]] = true;
+
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
+        while (!q.isEmpty()) {
+            int[] cur = q.poll();
+
+            int r = cur[0];
+            int c = cur[1];
+            int dist = cur[2];
+
+            // Check whether the current cell is an exit
+            if (!(r == entrance[0] && c == entrance[1])) {
+                if (r == 0 || c == 0 ||
+                    r == rows - 1 || c == cols - 1) {
+                    return dist;
+                }
+            }
+
+            // Explore all four directions
+            for (int[] d : dirs) {
+                int nr = r + d[0];
+                int nc = c + d[1];
+
+                if (nr >= 0 && nc >= 0 &&
+                    nr < rows && nc < cols &&
+                    maze[nr][nc] == '.' &&
+                    !visited[nr][nc]) {
+
+                    visited[nr][nc] = true;
+                    q.offer(new int[]{nr, nc, dist + 1});
+                }
+            }
+        }
+
+        return -1;
+    }
+}
