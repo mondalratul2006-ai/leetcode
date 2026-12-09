@@ -1,0 +1,27 @@
+
+import java.util.*;
+
+class Solution {
+    public long totalCost(int[] costs, int k, int candidates) {
+        PriorityQueue<Integer> left = new PriorityQueue<>();
+        PriorityQueue<Integer> right = new PriorityQueue<>();
+
+        int i = 0, j = costs.length - 1;
+        long ans = 0;
+
+        while (k-- > 0) {
+            while (left.size() < candidates && i <= j)
+                left.add(costs[i++]);
+
+            while (right.size() < candidates && i <= j)
+                right.add(costs[j--]);
+
+            if (right.isEmpty() || (!left.isEmpty() && left.peek() <= right.peek()))
+                ans += left.poll();
+            else
+                ans += right.poll();
+        }
+
+        return ans;
+    }
+}
