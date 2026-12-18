@@ -1,0 +1,17 @@
+class Solution {
+    public int maxProfit(int[] prices, int fee) {
+        int cash = 0;              // Max profit with no stock in hand
+        int hold = -prices[0];     // Max profit with one stock in hand (bought on day 0)
+        
+        for (int i = 1; i < prices.length; i++) {
+            // Update cash: either keep previous cash or sell today's stock (pay fee)
+            cash = Math.max(cash, hold + prices[i] - fee);
+            
+            // Update hold: either keep holding or buy today's stock using current cash
+            hold = Math.max(hold, cash - prices[i]);
+        }
+        
+        // At the end, maximum profit will be when we hold no stock
+        return cash;
+    }
+}
