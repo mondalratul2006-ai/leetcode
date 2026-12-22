@@ -1,0 +1,22 @@
+class SmallestInfiniteSet {
+
+private int current;
+private PriorityQueue<Integer> heap; private Set<Integer> set;
+
+public SmallestInfiniteSet() { current = 1;
+heap = new PriorityQueue<>(); set = new HashSet<>();
+}
+
+public int popSmallest() { if (!heap.isEmpty()) {
+int val = heap.poll(); set.remove(val); return val;
+}
+
+return current++;
+}
+
+public void addBack(int num) {
+if (num < current && !set.contains(num)) { heap.offer(num);
+set.add(num);
+}
+}
+}
